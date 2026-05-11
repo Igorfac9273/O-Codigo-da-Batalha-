@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>O Código da Batalha</title>
+</head>
+<body>
+  <h1>O Código da Batalha</h1>
+  <p>Aperte F12 e abra o Console para ver a batalha.</p>
+
+  <script>
+    let nomeHeroi = "Arthur";
+    let vidaHeroi = 100;
+    let ataqueHeroi = 25;
+
+    let nomeMonstro = "Goblin";
+    let vidaMonstro = 100;
+    let ataqueMonstro = 25;
+
+    let turno = 1;
+
+    function gerarNumeroAleatorio(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function realizarAtaque(nomeAtacante, nomeAlvo, poderAtaque, vidaAlvo) {
+      let chanceEsquiva = gerarNumeroAleatorio(1, 100);
+
+      if (chanceEsquiva <= 15) {
+        console.log(nomeAlvo + " esquivou do ataque de " + nomeAtacante + "!");
+        return vidaAlvo;
+      }
+
+      let dano = gerarNumeroAleatorio(5, poderAtaque);
+      let chanceCritico = gerarNumeroAleatorio(1, 100);
+
+      if (chanceCritico <= 20) {
+        dano = dano * 2;
+        console.log("ATAQUE CRÍTICO!");
+      }
+
+      vidaAlvo = vidaAlvo - dano;
+
+      if (vidaAlvo < 0) {
+        vidaAlvo = 0;
+      }
+
+      console.log(nomeAtacante + " atacou " + nomeAlvo + " e causou " + dano + " de dano.");
+      console.log("Vida de " + nomeAlvo + ": " + vidaAlvo);
+
+      return vidaAlvo;
+    }
+
+    function curarPersonagem(nomePersonagem, vidaAtual) {
+      let chanceCura = gerarNumeroAleatorio(1, 100);
+
+      if (chanceCura <= 10 && vidaAtual > 0 && vidaAtual < 100) {
+        let cura = gerarNumeroAleatorio(10, 20);
+
+        vidaAtual = vidaAtual + cura;
+
+        if (vidaAtual > 100) {
+          vidaAtual = 100;
+        }
+
+        console.log(nomePersonagem + " usou cura e recuperou " + cura + " de vida.");
+        console.log("Vida atual de " + nomePersonagem + ": " + vidaAtual);
+      }
+
+      return vidaAtual;
+    }
+
+    console.log("===== O CÓDIGO DA BATALHA =====");
+    console.log(nomeHeroi + " VS " + nomeMonstro);
+    console.log("--------------------------------");
+
+    while (vidaHeroi > 0 && vidaMonstro > 0) {
+      console.log("Turno " + turno);
+
+      vidaMonstro = realizarAtaque(nomeHeroi, nomeMonstro, ataqueHeroi, vidaMonstro);
+
+      if (vidaMonstro > 0) {
+        vidaHeroi = realizarAtaque(nomeMonstro, nomeHeroi, ataqueMonstro, vidaHeroi);
+      }
+
+      vidaHeroi = curarPersonagem(nomeHeroi, vidaHeroi);
+      vidaMonstro = curarPersonagem(nomeMonstro, vidaMonstro);
+
+      console.log("--------------------------------");
+
+      turno++;
+    }
+
+    if (vidaHeroi > 0) {
+      console.log("VITÓRIA! " + nomeHeroi + " derrotou " + nomeMonstro + "!");
+    } else {
+      console.log("GAME OVER! " + nomeMonstro + " derrotou " + nomeHeroi + "!");
+    }
+  </script>
+</body>
+</html>
